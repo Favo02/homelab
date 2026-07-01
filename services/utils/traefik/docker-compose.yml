@@ -101,7 +101,7 @@ services:
       - proxy19 # service-habitsync
       - proxy20 # service-paperless
       - proxy21 # service-trip
-      - proxy22
+      - proxy22 # service-wakapi
       - proxy23
       - proxy24
       - proxy25

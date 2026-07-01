@@ -1,0 +1,34 @@
+services:
+
+  wakapi:
+    image: ghcr.io/muety/wakapi:latest
+    container_name: service-wakapi-app
+    restart: unless-stopped
+    # connection is permitted only through reverse proxy
+    # ports:
+    #   - 55555:3000
+    volumes:
+      - './wakapi-data:/data'
+    environment:
+      ENVIRONMENT: production
+      WAKAPI_LEADERBOARD_ENABLED: false
+      WAKAPI_DATA_RETENTION_MONTHS: -1
+      WAKAPI_MAX_INACTIVE_MONTHS: -1
+      WAKAPI_INSECURE_COOKIES: false
+      WAKAPI_ALLOW_SIGNUP: false
+      WAKAPI_OIDC_ALLOW_SIGNUP: false
+      WAKAPI_DISABLE_FRONTPAGE: true
+      WAKAPI_PASSWORD_SALT: ${WAKAPI_PASSWORD_SALT}
+    networks:
+      - traefik_proxy22
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik_proxy22'
+      - 'traefik.http.routers.service-wakapi.rule=Host(`wakapi.favo02.dev`)'
+      - 'traefik.http.services.service-wakapi.loadbalancer.server.port=3000'
+      - 'traefik.http.routers.service-wakapi.entrypoints=webs-in,webs-ex'
+      - 'traefik.http.routers.service-wakapi.tls.certresolver=letsencrypt'
+
+networks:
+  traefik_proxy22:
+    external: true
