@@ -158,7 +158,7 @@ print "Backing up $SOURCE_FOLDER to $RESTIC_REPOSITORY"
 restic backup "$SOURCE_FOLDER" -v || error "Backup failed"
 
 print "Backup complete — pruning and checking"
-restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune -v || error "Prune failed"
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 24 --prune -v || error "Prune failed"
 restic check || error "Integrity check failed"
 
 print "All tasks finished successfully"
