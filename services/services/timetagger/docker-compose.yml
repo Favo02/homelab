@@ -1,7 +1,7 @@
 services:
 
   timetagger:
-    image: ghcr.io/almarklein/timetagger:latest
+    image: ghcr.io/favo02/super-timetagger:latest
     container_name: service-timetagger
     restart: unless-stopped
     # connection is permitted only through reverse proxy
