@@ -103,7 +103,7 @@ services:
       - proxy21 # service-trip
       - proxy22 # service-wakapi
       - proxy23
-      - proxy24
+      - proxy24 # service-librecloset
       - proxy25
       - proxy26 # website-favo02dev-v2
       - proxy27

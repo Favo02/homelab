@@ -1,0 +1,31 @@
+services:
+
+  libre-closet:
+    image: ghcr.io/favo02/libre-closet:0.6.1-legacy-cpu
+    platform: linux/amd64
+    container_name: service-librecloset
+    restart: unless-stopped
+    # connection is permitted only through reverse proxy
+    # ports:
+    #   - 55555:3000
+    volumes:
+      - './librecloset-data:/app/data'
+    environment:
+      AUTH_ENABLED: 'true'
+      DISABLE_REGISTRATION: 'true'
+      PWA_ENABLED: 'true'
+      SUPPORTER_PROMPT_ENABLED: 'false'
+      DATA_PATH: /app/data
+    networks:
+      - traefik_proxy24
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=traefik_proxy24'
+      - 'traefik.http.routers.service-librecloset.rule=Host(`closet.favo02.dev`)'
+      - 'traefik.http.services.service-librecloset.loadbalancer.server.port=3000'
+      - 'traefik.http.routers.service-librecloset.entrypoints=webs-in,webs-ex'
+      - 'traefik.http.routers.service-librecloset.tls.certresolver=letsencrypt'
+
+networks:
+  traefik_proxy24:
+    external: true
