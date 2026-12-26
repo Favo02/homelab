@@ -31,6 +31,11 @@ services:
       - 'traefik.http.services.service-immich.loadbalancer.server.port=2283'
       - 'traefik.http.routers.service-immich.entrypoints=webs-in,webs-ex'
       - 'traefik.http.routers.service-immich.tls.certresolver=letsencrypt'
+      # allow long uploads/downloads, overriding the entrypoints timeouts
+      # https://immich.app/docs/administration/reverse-proxy/#traefik-proxy-example-config
+      # https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/router/#opt-respondingTimeouts
+      - 'traefik.http.routers.service-immich.respondingtimeouts.readtimeout=1800s'
+      - 'traefik.http.routers.service-immich.respondingtimeouts.writetimeout=1800s'
 
   # immich-machine-learning:
   #   # For hardware acceleration, add one of -[armnn, cuda, openvino] to the image tag.
